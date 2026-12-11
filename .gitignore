@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.p12
+
+# Databricks & Spark
+.databricks/
+spark-warehouse/
+derby.log
+metastore_db/
+checkpoints/
+
+# dbt
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+dbt_project/profiles.yml
+
+# Airflow
+airflow/logs/
+airflow/*.db
+airflow/*.pid
+
+# IDE & OS
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,44 @@
+# OmniStream Platform Configuration Template
+# Copy to config/dev.yaml, config/staging.yaml, or config/prod.yaml
+
+environment: dev
+
+databricks:
+  catalog: ecommerce_catalog
+  schemas:
+    bronze: bronze
+    silver: silver
+    gold: gold
+    quarantine: quarantine
+  checkpoint_root: /Volumes/ecommerce_catalog/bronze/checkpoints
+  auto_optimize: true
+
+kafka:
+  consumer_group_prefix: omnistream-dev
+  compression_type: snappy
+  auto_offset_reset: earliest
+  dlq_topic: orders_dlq
+  topics:
+    orders:
+      partitions: 6
+      retention_ms: 604800000
+    payments:
+      partitions: 6
+      retention_ms: 604800000
+    customers:
+      partitions: 3
+      retention_ms: 604800000
+    website_events:
+      partitions: 12
+      retention_ms: 259200000
+
+spark:
+  adaptive_query_execution: true
+  shuffle_partitions: auto
+  watermark_delay: "15 minutes"
+
+freshness_sla_minutes:
+  orders_streaming: 5
+  payments_streaming: 5
+  batch_api_sources: 60
+  gold_marts: 120
